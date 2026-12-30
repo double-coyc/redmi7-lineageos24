@@ -1,8 +1,8 @@
 # Скриншоты
 
-Реальные фото экрана Redmi 7 (`onclite`) с этапов установки LineageOS 24.0 (сборка 20261226). Это не рендеры и не скриншоты других устройств: на кадрах с меню или шапкой Lineage Recovery видно `Product name - onclite`.
+Реальные фото экрана Redmi 7 (`onclite`) с этапов установки LineageOS 24.0 (сборка 20261226). На кадрах с меню или шапкой Lineage Recovery видно `Product name - onclite`.
 
-Все изображения — JPEG, обрезаны по границам экрана без перспективного искажения, без EXIF/XMP. Оригиналы в репозиторий не входят.
+Изображения — JPEG, обрезаны по границам экрана; EXIF/XMP отсутствуют, личных данных на фото нет.
 
 | Файл | Что показывает | Где используется |
 |---|---|---|
@@ -14,16 +14,4 @@
 | `rom-install-complete.jpg` | Завершение установки ROM: `Patching system/vendor/dtbo/vbmeta`, `script succeeded: result was [1.000000]`, `Install completed with status 0` | [README, раздел 6.4](../README.md#64-установка-rom) |
 | `recovery-cache-errors.jpg` | Меню recovery с логами `Failed to mount /cache: File exists` | [troubleshooting](../docs/troubleshooting.md#сообщения-failed-to-mount-cache-file-exists) |
 
-Пока нет реальных кадров для этапов «проверка модели», «Mi Unlock», fastboot и первого запуска LineageOS. Если они появятся — добавим по тем же правилам.
-
-## Правила
-
-Подходят только изображения, снятые на Redmi 7 (`onclite`), или фотографии его экрана, где однозначно видно `Product name - onclite` / `Version 24.0 (20261226)`.
-
-Не подходят:
-
-- скриншоты и фото других устройств;
-- материалы после первого запуска: Gboard, scrcpy, батарея, установленные приложения;
-- изображения с серийниками, IMEI, PIN, IP/SSID, аккаунтами, уведомлениями, путями, подписками и т.п.
-
-Полный список требований — в [docs/sources-and-exclusions.md](../docs/sources-and-exclusions.md#правила-для-скриншотов).
+Пока нет реальных кадров для этапов «проверка модели», «Mi Unlock», fastboot и первого запуска LineageOS.
