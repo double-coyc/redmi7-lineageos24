@@ -4,7 +4,7 @@
 
 > [!WARNING]
 > **Только Xiaomi Redmi 7** — кодовое имя `onclite`, платформа `onc`.
-> Не Redmi 7A, не Redmi Note 7, не Redmi 9T и не любая другая модель. Прошивка не для того устройства может превратить его в кирпич.
+> Не Redmi 7A, не Redmi Note 7 и не любая другая модель. Прошивка не для того устройства может превратить его в кирпич.
 >
 > **Разблокировка загрузчика стирает все данные.** Сделайте резервную копию заранее.
 >
@@ -185,6 +185,10 @@
 6. Выключите телефон (долгое удержание кнопки питания) и загрузитесь в recovery: зажмите **Volume Up + Power** и держите до появления логотипа `Redmi`, затем отпустите.
 7. Убедитесь, что открылся именно **Lineage Recovery** (логотип LineageOS), а не стоковое меню MIUI. Если открылось стоковое recovery — начните раздел 5 заново.
 
+   <img src="screenshots/lineage-recovery-menu.jpg" alt="Главное меню Lineage Recovery 24.0 (20261226) на Redmi 7, Product name - onclite" width="300">
+
+   *Главное меню Lineage Recovery 24.0 (20261226) на Redmi 7: `Product name - onclite`.*
+
 ---
 
 ## 6. Firmware, форматирование и ROM
@@ -210,6 +214,10 @@
 
 4. Дождитесь завершения на экране телефона. Это отдельный пакет firmware от автора сборки, а не полный образ MIUI.
 
+   <img src="screenshots/firmware-install-complete.jpg" alt="Завершение установки firmware 12.5.3.0 на Redmi 7: Installation completed, Install completed with status 0" width="300">
+
+   *Завершение установки firmware: пункты 9–12 (`ADSP`, `TrustZone`, `Boot Splash Logo`), `Installation completed`, `Install completed with status 0`.*
+
 ### 6.2. Перезагрузка в recovery
 
 1. Вернитесь в главное меню recovery.
@@ -226,6 +234,10 @@
 
 Названия пунктов могут немного отличаться в зависимости от версии Lineage Recovery. Форматируйте **только** `data`, `cache` и `system`. Не трогайте `boot`, `vendor`, `modem`, `recovery` и другие разделы.
 
+<img src="screenshots/format-data-cache.jpg" alt="Форматирование data и cache в Lineage Recovery: Formatting /data, Formatting /cache, Data wipe complete" width="300">
+
+*Форматирование `data` и `cache`: `Data wipe complete`. Сообщения `Failed to mount /cache: File exists` в логе — штатный шум этой сборки, они не помешали установке; подробнее в [troubleshooting](docs/troubleshooting.md#сообщения-failed-to-mount-cache-file-exists).*
+
 ### 6.4. Установка ROM
 
 1. Вернитесь в главное меню: `Apply update` → `Apply from ADB`.
@@ -239,6 +251,12 @@
 
 > [!NOTE]
 > `adb` может показывать прогресс до ~45–47 %, а затем вывести `Total xfer: 0.98x` или `adb: failed to read command: No error` / `Success`. Это нормально, если на экране recovery установка завершилась успешно. Ориентируйтесь на экран телефона.
+
+   | Начало установки | Завершение установки |
+   |---|---|
+   | <img src="screenshots/rom-install-start.jpg" alt="Начало установки LineageOS 24.0: Target xiaomi/onc/onc:9/PKQ1.181021.001/V11.0.3.0.PFLMIXM, Patching system image unconditionally" width="360"> | <img src="screenshots/rom-install-complete.jpg" alt="Завершение установки LineageOS 24.0 на Redmi 7: Patching system/vendor/dtbo/vbmeta, script succeeded: result was [1.000000], Install completed with status 0" width="200"> |
+
+   *Установка ROM: начало (`Patching system image unconditionally...`) и завершение (`Install completed with status 0`). Строка `Target` — fingerprint базы, на которой собрана ROM; это не ошибка.*
 
 4. Дополнения (GApps, root и т.п.) в этом гайде не устанавливаются. Если они вам нужны, ставьте их **до первого запуска** по инструкции автора сборки; после первого запуска уже поздно.
 5. Вернитесь в главное меню и выберите `Reboot system now`.
@@ -265,6 +283,7 @@
 - `Flashing is not allowed in Lock State` — загрузчик не разблокирован.
 - Вместо Lineage Recovery открылось стоковое — вы загрузились в MIUI после прошивки recovery; прошейте recovery снова и сразу загружайтесь в recovery.
 - `adb sideload` оборвался на 45–47 % или написал `Total xfer: 0.98x` / `failed to read command: No error` — проверьте экран телефона; часто это нормальное завершение.
+- В логах recovery мелькают `ERROR: recovery: ... /cache: File exists` — на этой сборке это не помешало форматированию и установке (примеры на фото в troubleshooting).
 - `E3004` — не тот архив или не то устройство.
 - Долгий bootloop — проверьте, что порядок был именно такой: firmware → reboot recovery → format data/cache/system → ROM; повторите с чистого листа.
 
@@ -327,6 +346,6 @@ sha256sum lineage-24.0-20261226-HADADRELEASE-onclite.zip firmware-12.5.3.0-oncli
 - неофициальная разблокировка загрузчика, смена региона/аккаунта, обходы проверок;
 - root, Magisk, KernelSU, модифицированные APK, GApps и Windows-утилиты для прошивки;
 - персональные данные: серийники, IMEI, PIN/пароли, IP/MAC/SSID, почта, подписки, резервные копии, логи и скриншоты с личной информацией;
-- скриншоты и материалы других устройств (в том числе Redmi 9T / `lime` / `lemon`).
+- скриншоты и материалы других устройств.
 
-Подробности и правила для будущих скриншотов — в [docs/sources-and-exclusions.md](docs/sources-and-exclusions.md) и [screenshots/README.md](screenshots/README.md).
+Подробности и правила для скриншотов — в [docs/sources-and-exclusions.md](docs/sources-and-exclusions.md) и [screenshots/README.md](screenshots/README.md).

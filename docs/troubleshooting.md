@@ -97,6 +97,22 @@ adb shell getprop ro.product.device
 - Проверьте кабель/порт.
 - Выполните `adb devices` ещё раз; устройство должно быть в состоянии `sideload`.
 
+### Сообщения `Failed to mount /cache: File exists`
+
+В Lineage Recovery 24.0 на Redmi 7 перед установкой и во время форматирования в логе могут появляться строки вида:
+
+```text
+ERROR: recovery: [libfs_mgr] Failed to mount /cache: File exists
+ERROR: recovery: Can't mount /cache/recovery/last_install
+ERROR: recovery: [libfs_mgr] Failed to mount for path [/cache/recovery/command]
+```
+
+На реальном устройстве эти сообщения не помешали завершить форматирование (`Data wipe complete`) и установку firmware/ROM (`Install completed with status 0`). Ориентируйтесь на итоговые строки операций; если установка прервалась с другой ошибкой — смотрите её текст.
+
+| Меню recovery с логами `/cache` | Экран `ADB Sideload` |
+|---|---|
+| <img src="../screenshots/recovery-cache-errors.jpg" alt="Lineage Recovery на Redmi 7 с сообщениями Failed to mount /cache: File exists" width="280"> | <img src="../screenshots/adb-sideload.jpg" alt="Экран ADB Sideload в Lineage Recovery на Redmi 7" width="280"> |
+
 ## Bootloop после установки ROM
 
 Если телефон висит на заставке дольше 20–25 минут:
